@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040103" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="A birthday experience for Anita Otoo." />
+    <title>Happy Birthday, Anita</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2322081b'/><circle cx='16' cy='16' r='6' fill='%23f7c5d8'/></svg>"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <!-- Background music (loops peacefully, controlled by discreet toggle) -->
+      <audio
+        id="bg-music"
+        src="assets/music/birthday-song.mp3"
+        preload="auto"
+        loop
+        playsinline
+      ></audio>
+
+      <!-- Discreet sound toggle (no text pill, blends into dark atmosphere) -->
+      <button
+        class="sound-toggle"
+        id="sound-toggle"
+        type="button"
+        aria-label="Play music"
+        aria-pressed="false"
+      >
+        <svg
+          class="sound-icon sound-icon--waves"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M5 10v4" />
+          <path d="M9.5 7v10" />
+          <path d="M14.5 5v14" />
+          <path d="M19 9v6" />
+        </svg>
+        <svg
+          class="sound-icon sound-icon--muted"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M4.5 12h15" />
+          <circle cx="12" cy="12" r="2.2" />
+        </svg>
+      </button>
+      <!-- Scene 1: Initialization, Light-Fibre Dome, Greeting & Balloon Transition -->
+      <section
+        class="scene scene--opening is-active"
+        id="scene-opening"
+        data-scene="opening"
+        aria-label="Happy Birthday Anita opening experience"
+      >
+        <canvas
+          class="canvas-layer canvas-layer--fibres"
+          id="fibre-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="grain-layer" aria-hidden="true"></div>
+        <div class="vignette-layer" aria-hidden="true"></div>
+
+        <div class="opening-copy" id="opening-copy">
+          <p class="opening-eyebrow" id="opening-eyebrow">Happy Birthday</p>
+          <h1 class="display-title opening-name" id="opening-name">Anita</h1>
+        </div>
+
+        <canvas
+          class="canvas-layer canvas-layer--balloons"
+          id="balloon-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <p class="interaction-hint" id="interaction-hint" aria-hidden="true">
+          Swipe to continue
+        </p>
+      </section>
+
+      <!-- Scene 2: Full-screen edge-to-edge personal photo experience (no UI chrome) -->
+      <section
+        class="scene scene--gallery"
+        id="scene-gallery"
+        data-scene="gallery"
+        aria-label="Photographs of Anita"
+        aria-hidden="true"
+      >
+        <div class="gallery-track" id="gallery-track"></div>
+        <div class="gallery-purple-fade" id="gallery-purple-fade" aria-hidden="true"></div>
+      </section>
+
+      <!-- Scene 3: A Little About You (Heart, Courage, Wisdom) -->
+      <section
+        class="scene scene--about"
+        id="scene-about"
+        data-scene="about"
+        aria-label="A little about you"
+        aria-hidden="true"
+      >
+        <div class="about-atmosphere" aria-hidden="true"></div>
+        <div class="about-ambient-orb" aria-hidden="true"></div>
+        <canvas
+          class="canvas-layer canvas-layer--about-bg"
+          id="about-bg-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <!-- Card 1: Heart -->
+        <article class="about-card" data-card="0" aria-label="Heart">
+          <div class="about-graphic" aria-hidden="true">
+            <svg
+              class="motif motif--heart"
+              viewBox="0 0 180 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle class="heart-orbit-outer" cx="90" cy="90" r="68" />
+              <circle class="heart-orbit-node" cx="90" cy="22" r="2.2" />
+              <circle class="heart-orbit-node" cx="158" cy="90" r="1.8" />
+              <circle class="heart-orbit-node" cx="90" cy="158" r="2.2" />
+              <circle class="heart-orbit-node" cx="22" cy="90" r="1.8" />
+              <path
+                class="heart-halo"
+                pathLength="100"
+                d="M90 136 C68 117, 32 91, 32 62 C32 43, 47 32, 63 32 C74 32, 84 39, 90 50 C96 39, 106 32, 117 32 C133 32, 148 43, 148 62 C148 91, 112 117, 90 136 Z"
+              />
+              <path
+                class="heart-line"
+                pathLength="100"
+                d="M90 136 C68 117, 32 91, 32 62 C32 43, 47 32, 63 32 C74 32, 84 39, 90 50 C96 39, 106 32, 117 32 C133 32, 148 43, 148 62 C148 91, 112 117, 90 136 Z"
+              />
+              <path
+                class="heart-inner-petal"
+                pathLength="100"
+                d="M90 116 C78 104, 54 85, 54 66 C54 55, 62 48, 72 48 C80 48, 86 53, 90 61 C94 53, 100 48, 108 48 C118 48, 126 55, 126 66 C126 85, 102 104, 90 116 Z"
+              />
+              <path
+                class="heart-spark-cross"
+                d="M90 69 L92.5 77.5 L101 80 L92.5 82.5 L90 91 L87.5 82.5 L79 80 L87.5 77.5 Z"
+              />
+              <circle class="heart-core-dot" cx="90" cy="80" r="11" />
+            </svg>
+          </div>
+          <h2 class="display-title about-title">Heart</h2>
+          <span class="about-divider" aria-hidden="true"></span>
+          <p class="about-text">
+            You have a kind heart. There is something lovely about the way you make people feel welcome and cared for.
+          </p>
+        </article>
+
+        <!-- Card 2: Courage -->
+        <article class="about-card" data-card="1" aria-label="Courage">
+          <div class="about-graphic" aria-hidden="true">
+            <svg
+              class="motif motif--courage"
+              viewBox="0 0 180 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle class="courage-halo-ring" cx="90" cy="84" r="56" />
+              <path
+                class="courage-cradle"
+                pathLength="100"
+                d="M38 118 A58 58 0 0 0 142 118"
+              />
+              <path
+                class="courage-wings"
+                pathLength="100"
+                d="M46 102 C62 88, 76 72, 90 36 C104 72, 118 88, 134 102"
+              />
+              <path
+                class="courage-star-outer"
+                d="M90 26 C92.5 64, 102 74, 140 78 C102 82, 92.5 92, 90 132 C87.5 92, 78 82, 40 78 C78 74, 87.5 64, 90 26 Z"
+              />
+              <path
+                class="courage-star-core"
+                d="M90 48 C91.8 69, 97 74.5, 118 78 C97 81.5, 91.8 87, 90 108 C88.2 87, 83 81.5, 62 78 C83 74.5, 88.2 69, 90 48 Z"
+              />
+              <circle class="courage-beacon" cx="90" cy="78" r="4" />
+              <circle class="courage-spark c-spark-1" cx="90" cy="18" r="2" />
+              <circle class="courage-spark c-spark-2" cx="56" cy="52" r="1.6" />
+              <circle class="courage-spark c-spark-3" cx="124" cy="52" r="1.6" />
+            </svg>2
+          </div>
+          <h2 class="display-title about-title">Courage</h2>
+          <span class="about-divider" aria-hidden="true"></span>
+          <p class="about-text">
+            You carry a quiet strength. Even when things get difficult, you keep going and stay committed to what matters.
+          </p>
+        </article>
+
+        <!-- Card 3: Wisdom -->
+        <article class="about-card" data-card="2" aria-label="Wisdom">
+          <div class="about-graphic" aria-hidden="true">
+            <svg
+              class="motif motif--wisdom"
+              viewBox="0 0 180 180"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle class="wisdom-ring-outer" cx="90" cy="90" r="66" />
+              <circle class="wisdom-ring-inner" cx="90" cy="90" r="46" />
+              <path
+                class="wisdom-diamond"
+                pathLength="100"
+                d="M90 26 L154 90 L90 154 L26 90 Z"
+              />
+              <path
+                class="wisdom-crescent"
+                pathLength="100"
+                d="M104 54 A36 36 0 1 0 104 126 A28 28 0 1 1 104 54 Z"
+              />
+              <path
+                class="wisdom-star"
+                d="M108 72 L110.2 84.8 L123 87 L110.2 89.2 L108 102 L105.8 89.2 L93 87 L105.8 84.8 Z"
+              />
+              <circle class="wisdom-node w-node-1" cx="90" cy="26" r="2.4" />
+              <circle class="wisdom-node w-node-2" cx="154" cy="90" r="2.4" />
+              <circle class="wisdom-node w-node-3" cx="90" cy="154" r="2.4" />
+              <circle class="wisdom-node w-node-4" cx="26" cy="90" r="2.4" />
+            </svg>
+          </div>
+          <h2 class="display-title about-title">Wisdom</h2>
+          <span class="about-divider" aria-hidden="true"></span>
+          <p class="about-text">
+            You are intelligent, thoughtful and responsible. I admire the calm way you think things through.
+          </p>
+        </article>
+      </section>
+
+      <!-- Scene 4: The Gifts (three wrapped boxes -> message burst -> Akoko reveal) -->
+      <section
+        class="scene scene--gift"
+        id="scene-gift"
+        data-scene="gift"
+        aria-label="Birthday gifts for Anita"
+        aria-hidden="true"
+      >
+        <div class="gift-atmosphere" aria-hidden="true"></div>
+        <div class="gift-center-light" aria-hidden="true"></div>
+        <canvas
+          class="canvas-layer canvas-layer--gift-burst"
+          id="gift-burst-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="gifts-stage" id="gifts-stage">
+          <!-- Gift 0: Hidden as Present 1 until opened (reveals Blessings) -->
+          <button
+            class="gift-item"
+            type="button"
+            data-gift="0"
+            aria-label="Open Present 1"
+          >
+            <div class="gift-box gift-box--lavender" aria-hidden="true">
+              <div class="gift-ambient-glow"></div>
+              <div class="gift-lid">
+                <svg class="gift-bow" viewBox="0 0 96 42" fill="none">
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C38 14, 16 6, 12 18 C9 27, 26 36, 48 34 Z"
+                  />
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C58 14, 80 6, 84 18 C87 27, 70 36, 48 34 Z"
+                  />
+                  <ellipse class="bow-knot" cx="48" cy="31" rx="8" ry="6" />
+                </svg>
+                <span class="lid-ribbon"></span>
+              </div>
+              <div class="gift-seam-light"></div>
+              <div class="gift-body">
+                <span class="body-ribbon-v"></span>
+                <span class="body-ribbon-h"></span>
+                <div class="gift-inner-glow"></div>
+              </div>
+            </div>
+            <span class="gift-label">Present 1</span>
+          </button>
+
+          <!-- Gift 1: Hidden as Present 2 until opened (reveals Answered prayers) -->
+          <button
+            class="gift-item"
+            type="button"
+            data-gift="1"
+            aria-label="Open Present 2"
+          >
+            <div class="gift-box gift-box--rose" aria-hidden="true">
+              <div class="gift-ambient-glow"></div>
+              <div class="gift-lid">
+                <svg class="gift-bow" viewBox="0 0 96 42" fill="none">
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C38 14, 16 6, 12 18 C9 27, 26 36, 48 34 Z"
+                  />
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C58 14, 80 6, 84 18 C87 27, 70 36, 48 34 Z"
+                  />
+                  <ellipse class="bow-knot" cx="48" cy="31" rx="8" ry="6" />
+                </svg>
+                <span class="lid-ribbon"></span>
+              </div>
+              <div class="gift-seam-light"></div>
+              <div class="gift-body">
+                <span class="body-ribbon-v"></span>
+                <span class="body-ribbon-h"></span>
+                <div class="gift-inner-glow"></div>
+              </div>
+            </div>
+            <span class="gift-label">Present 2</span>
+          </button>
+
+          <!-- Gift 2: Hidden as Present 3 until opened (reveals Hope) -->
+          <button
+            class="gift-item"
+            type="button"
+            data-gift="2"
+            aria-label="Open Present 3"
+          >
+            <div class="gift-box gift-box--violet" aria-hidden="true">
+              <div class="gift-ambient-glow"></div>
+              <div class="gift-lid">
+                <svg class="gift-bow" viewBox="0 0 96 42" fill="none">
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C38 14, 16 6, 12 18 C9 27, 26 36, 48 34 Z"
+                  />
+                  <path
+                    class="bow-loop"
+                    d="M48 34 C58 14, 80 6, 84 18 C87 27, 70 36, 48 34 Z"
+                  />
+                  <ellipse class="bow-knot" cx="48" cy="31" rx="8" ry="6" />
+                </svg>
+                <span class="lid-ribbon"></span>
+              </div>
+              <div class="gift-seam-light"></div>
+              <div class="gift-body">
+                <span class="body-ribbon-v"></span>
+                <span class="body-ribbon-h"></span>
+                <div class="gift-inner-glow"></div>
+              </div>
+            </div>
+            <span class="gift-label">Present 3</span>
+          </button>
+        </div>
+
+        <!-- Full-screen revealed gift message -->
+        <div
+          class="gift-message-overlay"
+          id="gift-message-overlay"
+          aria-hidden="true"
+        >
+          <div class="gift-message-glow" aria-hidden="true"></div>
+          <h2 class="display-title gift-message-title" id="gift-message-title"></h2>
+          <p class="gift-message-text" id="gift-message-text"></p>
+          <p class="gift-message-hint" id="gift-message-hint" aria-hidden="true">
+            Tap to return
+          </p>
+        </div>
+
+        <!-- Converging light surprise reveal: ANITA -->
+        <div class="akoko-reveal" id="akoko-reveal" aria-hidden="true">
+          <div class="akoko-bloom" aria-hidden="true"></div>
+          <p class="display-title akoko-word" id="akoko-word">ANITA</p>
+        </div>
+      </section>
+
+      <!-- Scene 5: The Final Letter (peaceful, still ending) -->
+      <section
+        class="scene scene--letter"
+        id="scene-letter"
+        data-scene="letter"
+        aria-label="Birthday letter for Anita"
+        aria-hidden="true"
+      >
+        <canvas
+          class="canvas-layer canvas-layer--letter"
+          id="letter-canvas"
+          aria-hidden="true"
+        ></canvas>
+        <div class="letter-scroll" id="letter-scroll">
+          <article class="letter-sheet">
+            <p class="letter-line letter-salutation">To Anita,</p>
+            <p class="letter-line letter-greeting">Happy birthday! 🤍</p>
+            <p class="letter-line">
+              I am glad I got to know you. You are kind, sweet, intelligent and wise, and I admire how calm, strong and responsible you are. I hope you know how much those qualities stand out.
+            </p>
+            <p class="letter-line">
+              As you begin another year, I pray that God guides your steps, gives you peace and strength, and blesses the work of your hands. May He answer your prayers, protect you and surround you with people who genuinely care about you.
+            </p>
+            <p class="letter-line">
+              I hope this year brings you plenty of reasons to smile, good food, beautiful memories, things you love and moments worth remembering. You deserve to enjoy your day and feel celebrated.
+            </p>
+            <p class="letter-line">
+              Happy happy birthday, May God bless you richly in this new year of your life.
+            </p>
+            <p class="letter-line letter-signoff">— Akoko</p>
+            <button
+              class="replay-btn letter-line"
+              id="replay-btn"
+              type="button"
+              aria-label="Replay experience"
+            >
+              <svg
+                class="replay-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M4.5 12a7.5 7.5 0 1 1 2.2 5.3" />
+                <path d="M4.5 17.5v-5h5" />
+              </svg>
+              <span>Replay</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
